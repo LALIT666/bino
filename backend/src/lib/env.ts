@@ -6,7 +6,7 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z.string().default("http://localhost:3000"),
   NODE_ENV: z.string().default("development"),
   RESEND_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().default("Exchange <lk4244373@gmail.com.dev>"),
+  EMAIL_FROM: z.string().default("Exchange <onboarding@resend.dev>"),
 });
 
 export const env = envSchema.parse(process.env);

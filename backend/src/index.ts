@@ -1,0 +1,27 @@
+import express from "express";
+import cors from "cors";
+import { env } from "./lib/env";
+import cookieParser from "cookie-parser";
+import authRouter from "./routes/auth.routes";
+
+const app = express();
+const PORT = 4000;
+
+app.use(
+  cors({
+    origin: env.CLIENT_ORIGIN,
+    credentials: true,
+  }),
+);
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ message: "Server is heathy and running" });
+});
+
+app.use("/api/auth", authRouter);
+app.listen(PORT, () => {
+  console.log(`Server is running on port:${PORT} - http://localhost:${PORT}`);
+});
