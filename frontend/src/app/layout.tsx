@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Navbar from "../components/Navbar";
+import AuthProvider from "../components/AuthProvider";
 
 export const metadata: Metadata = {
   title: "Exchange",
@@ -14,9 +15,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Navbar />
+        <AuthProvider>
+          <Navbar />
 
-        <main>{children}</main>
+          <main>{children}</main>
+        </AuthProvider>
       </body>
     </html>
   );
