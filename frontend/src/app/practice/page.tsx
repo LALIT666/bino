@@ -1,18 +1,37 @@
 "use client";
 
-import { useThemeStore } from "@/src/store/zustandPractice";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 
-export default function Practice() {
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggleTheme);
+async function createPost(post: { title: string; body: string }) {
+  const result = await axios.post("https://jsonplaceholder.typicode.com/posts");
+  return result.data;
+}
+
+export default function Post({ title, body }: { title: string; body: string }) {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: createPost,
+
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["posts"] }),
+  });
 
   return (
     <div>
-      <p>Theme: {theme}</p>
-
-      <button type="button" onClick={toggleTheme}>
-        Toggle Theme
+      <button
+        onClick={() =>
+          mutation.mutate({
+            title: "helllo all",
+            body: "This is my first post",
+          })
+        }
+      >
+        {mutation.isPending ? "Adding post.." : "Add"}
       </button>
+
+      <p>{mutation.isError && "Something went wrong in adding post"}</p>
+      <p>{mutation.isSuccess && "Post created"}</p>
     </div>
   );
 }

@@ -1,3 +1,8 @@
+import { Suspense } from "react";
+import AuthForm from "@/src/components/AuthForm";
 export default function Login() {
-  return <p>this is login page</p>;
+  return;
+  <Suspense fallback={<p>Loading...</p>}>
+    <AuthForm mode="login" />
+  </Suspense>;
 }
