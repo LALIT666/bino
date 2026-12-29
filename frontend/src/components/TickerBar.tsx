@@ -12,6 +12,9 @@ export default function TickerBar() {
 
   if (isLoading) return <p>Loading ticker...</p>;
   if (isError) return <p>Error loading ticker</p>;
+  if (!data) {
+    return <p>No data avaliable</p>;
+  }
 
   return (
     <div>
