@@ -4,6 +4,8 @@ import { env } from "./lib/env";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes";
 
+import marketRoute from "./routes/market.routes";
+
 const app = express();
 const PORT = 4000;
 
@@ -21,7 +23,9 @@ app.get("/health", (req, res) => {
   res.status(200).json({ message: "Server is heathy and running" });
 });
 
-app.use("/auth", authRouter);
+app.use("/api/auth", authRouter);
+
+app.use("/api/market", marketRoute);
 app.listen(PORT, () => {
   console.log(`Server is running on port:${PORT} - http://localhost:${PORT}`);
 });
