@@ -100,7 +100,7 @@ export async function me(req: Request, res: Response) {
   });
 }
 
-export function logout(res: Response) {
+export function logout(req: Request, res: Response) {
   clearSession(res);
 
   res.status(200).json({ message: "Logout successfully" });

@@ -21,7 +21,7 @@ app.get("/health", (req, res) => {
   res.status(200).json({ message: "Server is heathy and running" });
 });
 
-app.use("/api/auth", authRouter);
+app.use("/auth", authRouter);
 app.listen(PORT, () => {
   console.log(`Server is running on port:${PORT} - http://localhost:${PORT}`);
 });
