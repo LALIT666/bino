@@ -3,6 +3,8 @@ import cors from "cors";
 import { env } from "./lib/env";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes";
+import http from "http";
+import { initWebsocket } from "./ws/wsServer";
 
 import marketRoute from "./routes/market.routes";
 
@@ -26,6 +28,9 @@ app.get("/health", (req, res) => {
 app.use("/api/auth", authRouter);
 
 app.use("/api/market", marketRoute);
-app.listen(PORT, () => {
+
+const server = http.createServer(app);
+initWebsocket(server);
+server.listen(PORT, () => {
   console.log(`Server is running on port:${PORT} - http://localhost:${PORT}`);
 });
