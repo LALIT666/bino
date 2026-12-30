@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import {
+  createOrder,
   getDepth,
   getKlines,
   getTicker,
@@ -11,5 +12,6 @@ const router = Router();
 router.get("/depth", getDepth);
 router.get("/ticker", getTicker);
 router.get("/klines", getKlines);
+router.post("/order", createOrder);
 
 export default router;

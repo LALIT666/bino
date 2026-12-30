@@ -14,3 +14,14 @@ export function getTicker(req: Request, res: Response) {
 export function getKlines(req: Request, res: Response) {
   res.status(200).json(mockCandles);
 }
+
+export function createOrder(req: Request, res: Response) {
+  const { side, price, quantity } = req.body;
+  if (!side || !price || !quantity) {
+    return res.status(400).json({ error: "Missing fields" });
+  }
+
+  res
+    .status(201)
+    .json({ message: "Order Placed", order: { side, price, quantity } });
+}
