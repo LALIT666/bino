@@ -1,6 +1,6 @@
 // src/lib/market.ts
 import { api } from "./api";
-import { OrderBookDepth, Ticker24h } from "./types";
+import { Candle, OrderBookDepth, Ticker24h } from "./types";
 
 export async function fetchDepth(): Promise<OrderBookDepth> {
   const { data } = await api.get("/market/depth");
@@ -15,7 +15,7 @@ export async function fetchTicker(): Promise<Ticker24h> {
   return data;
 }
 
-export async function fetchKlines() {
+export async function fetchKlines(): Promise<Candle[]> {
   const { data } = await api.get("/market/klines");
   return data;
 }

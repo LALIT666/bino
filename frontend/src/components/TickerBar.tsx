@@ -18,11 +18,16 @@ export default function TickerBar() {
 
   return (
     <div>
-      <span>{data.symbol}</span>
-      <span>{data.lastPrice}</span>
-      <span>{data.high}</span>
-      <span>{data.low}</span>
-      <span>{data.volume}</span>
+      <span>Symbol - {data.symbol}</span>
+      <br />
+      <span>LastPrice - {data.lastPrice}</span>
+      <br />
+      <span>high - {data.high}</span>
+      <br />
+
+      <span>Low - {data.low}</span>
+      <br />
+      <span>Volume - {data.volume}</span>
     </div>
   );
 }

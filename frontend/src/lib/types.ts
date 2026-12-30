@@ -13,3 +13,11 @@ export type Ticker24h = {
   priceChange: string;
   priceChangePercent: string;
 };
+
+export type Candle = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
