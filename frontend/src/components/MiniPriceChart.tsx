@@ -1,7 +1,8 @@
+"use client";
 import { useQuery } from "@tanstack/react-query";
 import { fetchKlines } from "../lib/market";
 import { useEffect, useRef } from "react";
-import { CandlestickSeries, createChart } from "lightweight-charts";
+import { AreaSeries, createChart } from "lightweight-charts";
 
 export default function MiniPriceChart() {
   const { data, isLoading, isError, error } = useQuery({
@@ -19,13 +20,7 @@ export default function MiniPriceChart() {
       height: 150,
     });
 
-    const miniCandleStickSeries = chart.addSeries(CandlestickSeries, {
-      upColor: "",
-      downColor: "",
-      borderVisible: false,
-      wickUpColor: "",
-      wickDownColor: "",
-    });
+    const miniCandleStickSeries = chart.addSeries(AreaSeries);
 
     miniCandleStickSeries.setData(
       data.map((c) => ({
