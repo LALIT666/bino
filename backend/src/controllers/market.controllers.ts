@@ -17,11 +17,24 @@ export function getKlines(req: Request, res: Response) {
 
 export function createOrder(req: Request, res: Response) {
   const { side, price, quantity } = req.body;
+
   if (!side || !price || !quantity) {
     return res.status(400).json({ error: "Missing fields" });
   }
 
+  if (side == "buy") {
+    mockOrderbook.bids.push([String(price), String(quantity)]);
+    //des
+    mockOrderbook.bids.sort((a, b) => Number(b[0]) - Number(a[0]));
+  } else {
+    mockOrderbook.asks.push([String(price), String(quantity)]);
+    //asc
+    mockOrderbook.asks.sort((a, b) => Number(a[0]) - Number(b[0]));
+  }
+
+  mockOrderbook.lastUpdateId++;
+
   res
     .status(201)
-    .json({ message: "Order Placed", order: { side, price, quantity } });
+    .json({ message: "Order Placed", currentOrderbook: mockOrderbook });
 }
