@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { api } from "../lib/api";
 
 type OrderFormState = {
   side: "buy" | "sell";
@@ -10,6 +11,8 @@ type OrderFormState = {
 };
 
 export default function OrderForm() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [formState, setFormState] = useState<OrderFormState>({
     side: "buy",
     orderType: "limit",
@@ -20,14 +23,36 @@ export default function OrderForm() {
   const totalOrderValue =
     (Number(formState.price) || 0) * (Number(formState.quantity) || 0);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log({ ...formState, total: totalOrderValue });
+    setError("");
+    setLoading(true);
+    try {
+      const result = await api.post("/market/order", {
+        side: formState.side,
+        price: formState.price,
+        quantity: formState.quantity,
+      });
+
+      if (result.status < 200 || result.status >= 300) return;
+
+      setFormState((prevState) => ({ ...prevState, price: "", quantity: "" }));
+    } catch (error) {
+      setError("Something went wrong in posting order");
+      console.error(
+        error instanceof Error
+          ? error.message
+          : `Something went wrong in handleSubmit in orderForm -- ${error}`,
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <>
       <form onSubmit={handleSubmit}>
+        {error && <p>Error in OrderForm {error}</p>}
         <button
           type="button"
           onClick={() => setFormState({ ...formState, side: "buy" })}
@@ -88,7 +113,13 @@ export default function OrderForm() {
         </label>
 
         <p>Total: {totalOrderValue} USD</p>
-        <button>{formState.side === "buy" ? "Buy BTC" : "Sell BTC"}</button>
+        <button type="submit" disabled={loading}>
+          {loading
+            ? "Placing Order..."
+            : formState.side === "buy"
+              ? "Buy BTC"
+              : "Sell BTC"}
+        </button>
       </form>
     </>
   );
