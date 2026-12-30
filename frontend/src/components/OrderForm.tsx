@@ -74,7 +74,6 @@ export default function OrderForm() {
             }
             disabled={formState.orderType === "market"}
           />
-          {formState.orderType === "limit" ? "Limit" : "Market"}
         </label>
         <label>
           Quantity
@@ -86,7 +85,6 @@ export default function OrderForm() {
               setFormState({ ...formState, quantity: e.target.value })
             }
           />
-          {formState.orderType === "limit" ? "Limit" : "Market"}
         </label>
 
         <p>Total: {totalOrderValue} USD</p>

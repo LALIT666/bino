@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useRouter } from "next/router";
+import { useRouter, usePathname } from "next/navigation";
+
 import { ReactNode, useEffect } from "react";
 import { useAuthStore } from "../store/useAuthStore";
 
