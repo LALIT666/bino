@@ -7,6 +7,7 @@ import http from "http";
 import { initWebsocket } from "./ws/wsServer";
 
 import marketRoute from "./routes/market.routes";
+import { startEngineWorker } from "./engine/worker";
 
 const app = express();
 const PORT = 4000;
@@ -32,5 +33,6 @@ app.use("/api/market", marketRoute);
 const server = http.createServer(app);
 initWebsocket(server);
 server.listen(PORT, () => {
+  startEngineWorker();
   console.log(`Server is running on port:${PORT} - http://localhost:${PORT}`);
 });
